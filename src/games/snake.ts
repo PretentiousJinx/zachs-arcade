@@ -137,15 +137,19 @@ export function createSnake(env: GameEnv): Game {
 
             const wall = inset();
             if (wall > 0) {
-                ctx.save();
-                ctx.globalAlpha = 0.3;
-                ctx.fillStyle = env.theme.cyan;
-                ctx.fillRect(0, 0, COLS * CELL, ROWS * CELL);
-                ctx.restore();
-
-                ctx.fillStyle = env.theme.dark;
                 const edge = wall * CELL;
-                ctx.fillRect(edge, edge, (COLS - 2 * wall) * CELL, (ROWS - 2 * wall) * CELL);
+                ctx.save();
+                ctx.strokeStyle = env.theme.pink;
+                ctx.lineWidth = 2;
+                ctx.shadowColor = env.theme.pink;
+                ctx.shadowBlur = 10;
+                ctx.strokeRect(
+                    edge - 2,
+                    edge - 2,
+                    (COLS - 2 * wall) * CELL + 4,
+                    (ROWS - 2 * wall) * CELL + 4,
+                );
+                ctx.restore();
             }
 
             ctx.save();
